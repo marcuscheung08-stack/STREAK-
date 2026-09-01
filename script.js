@@ -4,7 +4,7 @@
 
 const KEY = 'streak.v1';
 
-const blank = { groups: [], days: [], timerMins: 30 };
+const blank = { groups: [], days: [], timerMins: 30, sound: true };
 
 function load(){
   try{
@@ -14,7 +14,8 @@ function load(){
     const out = {
       groups: Array.isArray(d.groups) ? d.groups : [],
       days:   Array.isArray(d.days)   ? d.days   : [],
-      timerMins: Number(d.timerMins) || 30
+      timerMins: Number(d.timerMins) || 30,
+      sound: d.sound !== false
     };
     // migrate a flat v1 list into a single "Tasks" group
     if(!out.groups.length && Array.isArray(d.tasks) && d.tasks.length){
@@ -634,6 +635,20 @@ let left = mins * 60;
 let endsAt = null;
 let tickId = null;
 
+/* time actually spent focusing in this run, so the half-hour
+   marker survives pauses and nudges */
+const MARK_MS = 30 * 60 * 1000;
+let elapsedMs = 0;       // banked from finished segments
+let segStart  = null;    // when the current running segment began
+let marksHit  = 0;
+
+function focusedMs(){
+  return elapsedMs + (segStart ? Date.now() - segStart : 0);
+}
+function resetRun(){
+  elapsedMs = 0; segStart = null; marksHit = 0;
+}
+
 const fmt = s => {
   const h = Math.floor(s / 3600);
   const m = Math.floor(s % 3600 / 60);
@@ -680,6 +695,7 @@ function setMins(m){
 }
 
 function stop(){
+  if(segStart){ elapsedMs += Date.now() - segStart; segStart = null; }  // bank it
   clearInterval(tickId);
   tickId = null; endsAt = null;
   startBtn.textContent = 'start';
@@ -689,12 +705,32 @@ function stop(){
 function tick(){
   left = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
   paint();
+
+  /* half-hour marker — skipped if the finish bell is about to ring anyway */
+  const due = Math.floor(focusedMs() / MARK_MS);
+  if(due > marksHit && left > 3){
+    marksHit = due;
+    mark();
+    const half = due * 30;                    // 30, 60, 90, 120 …
+    const h = Math.floor(half / 60), m = half % 60;
+    const label = h === 0 ? m + ' min'
+      : (h === 1 && m === 0) ? '1 hour'
+      : h + (m ? '\u00bd' : '') + ' hours';
+    timerNote.textContent = label + ' of focus — keep going.';
+    say(label + ' in!');
+    if(soundBtn){
+      soundBtn.classList.add('ring');
+      setTimeout(() => soundBtn.classList.remove('ring'), 700);
+    }
+  }
+
   if(left === 0){
     stop();
     clock.classList.add('done');
     timerNote.textContent = 'done — nice one. tick today off →';
     say('yatta! おつかれ');
-    beep();
+    chime();
+    resetRun();
     markToday();
   }
 }
@@ -712,6 +748,7 @@ startBtn.addEventListener('click', () => {
   }
   clock.classList.remove('done');
   endsAt = Date.now() + left * 1000;
+  segStart = Date.now();
   tickId = setInterval(tick, 250);
   startBtn.textContent = 'pause';
   timerNote.textContent = 'go. phone face down.';
@@ -721,6 +758,7 @@ startBtn.addEventListener('click', () => {
 
 resetBtn.addEventListener('click', () => {
   stop();
+  resetRun();
   left = 0;                                   // back to 00:00
   clock.classList.remove('done');
   chips.forEach(c => c.classList.remove('active'));
@@ -730,24 +768,106 @@ resetBtn.addEventListener('click', () => {
 
 chips.forEach(c => c.addEventListener('click', () => setMins(Number(c.dataset.mins))));
 
-/* small chime, no audio file needed */
-function beep(){
+/* ══ SOUND ══════════════════════════════════════════════
+   One shared AudioContext, unlocked on the first tap —
+   browsers refuse to make noise before you interact, which
+   is why a chime created cold can come out silent. Every
+   note is synthesised, so there is no audio file to load. */
+let actx = null;
+
+function audio(){
   try{
     const Ctx = window.AudioContext || window.webkitAudioContext;
-    if(!Ctx) return;
-    const ctx = new Ctx();
-    [0, 0.18, 0.36].forEach((t, i) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine';
-      o.frequency.value = [660, 880, 990][i];
-      g.gain.setValueAtTime(0.0001, ctx.currentTime + t);
-      g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.16);
-      o.connect(g).connect(ctx.destination);
-      o.start(ctx.currentTime + t);
-      o.stop(ctx.currentTime + t + 0.2);
-    });
-  }catch(e){}
+    if(!Ctx) return null;
+    if(!actx) actx = new Ctx();
+    if(actx.state === 'suspended') actx.resume();   // Safari parks it otherwise
+    return actx;
+  }catch(e){ return null; }
+}
+
+/* unlock on the very first interaction, whatever it is */
+['pointerdown','keydown','touchstart'].forEach(ev =>
+  window.addEventListener(ev, () => audio(), { once:true, passive:true }));
+
+/* one bell note: a sine body with a bright partial, struck and left to ring */
+function bell(ctx, freq, at, dur, gain){
+  const t = ctx.currentTime + at;
+  const out = ctx.createGain();
+  out.gain.setValueAtTime(0.0001, t);
+  out.gain.exponentialRampToValueAtTime(gain, t + 0.012);   // hard strike
+  out.gain.exponentialRampToValueAtTime(0.0001, t + dur);   // long decay
+  out.connect(ctx.destination);
+
+  [[1, 1], [2.01, 0.32], [3.02, 0.12]].forEach(([mult, amp]) => {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = mult === 1 ? 'sine' : 'triangle';
+    o.frequency.value = freq * mult;
+    g.gain.value = amp;
+    o.connect(g).connect(out);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  });
+}
+
+/* short tick for小 things — ticking a task, a UI ping */
+function beep(){
+  if(!state.sound) return;
+  const ctx = audio(); if(!ctx) return;
+  bell(ctx, 880, 0, 0.35, 0.16);
+  bell(ctx, 1318.5, 0.09, 0.4, 0.12);
+}
+
+/* every half hour of focus: two quick wooden blips, about a
+   quarter of a second all in. Short and dry on purpose — you
+   should never mistake it for the finish bell.               */
+function mark(){
+  if(!state.sound) return;
+  const ctx = audio(); if(!ctx) return;
+  [[784, 0], [1046.5, 0.11]].forEach(([f, at]) => {
+    const t = ctx.currentTime + at;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.14, t + 0.008);   // sharp attack
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);  // clipped, no ring
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + 0.16);
+  });
+}
+
+/* the timer's finish: a proper little four-note chime that
+   rings out, plus a soft echo of the last note              */
+function chime(){
+  if(!state.sound) return;
+  const ctx = audio(); if(!ctx) return;
+  // C6 · E6 · G6 · C7 — a bright major arpeggio
+  const notes = [1046.5, 1318.5, 1568, 2093];
+  notes.forEach((f, i) => bell(ctx, f, i * 0.16, 1.5 - i * 0.15, 0.2 - i * 0.02));
+  bell(ctx, 2093, 0.86, 2.2, 0.1);          // the ring-out
+  bell(ctx, 523.25, 0.9, 2.4, 0.07);        // a low sweetener underneath
+
+  if(soundBtn){                              // the toggle rings along with it
+    soundBtn.classList.add('ring');
+    setTimeout(() => soundBtn.classList.remove('ring'), 1600);
+  }
+}
+
+/* the toggle */
+const soundBtn = document.getElementById('soundBtn');
+function paintSound(){
+  if(!soundBtn) return;
+  soundBtn.classList.toggle('off', !state.sound);
+  soundBtn.setAttribute('aria-pressed', String(!!state.sound));
+  soundBtn.querySelector('.slab').textContent = state.sound ? 'chime on' : 'chime off';
+}
+if(soundBtn){
+  soundBtn.addEventListener('click', () => {
+    state.sound = !state.sound;
+    save(); paintSound();
+    if(state.sound) mark();                  // hear what you just turned on
+  });
 }
 
 /* keep the timer honest if the tab was backgrounded */
@@ -764,10 +884,6 @@ const taskPanel = document.querySelector('.task-panel');
 const DENSITY = ['', 'd2', 'd3', 'd4', 'd5'];
 
 function fitTasks(){
-  if(!window.matchMedia('(max-width:840px)').matches){
-    taskPanel.classList.remove(...DENSITY.filter(Boolean));
-    return;
-  }
   for(const level of DENSITY){
     taskPanel.classList.remove(...DENSITY.filter(Boolean));
     if(level) taskPanel.classList.add(level);
@@ -864,6 +980,7 @@ function bubbleForState(){
 }
 
 /* ══ GO ═════════════════════════════════════════════════ */
+paintSound();
 document.getElementById('year').textContent = new Date().getFullYear();
 setMins(mins);
 renderGroups();

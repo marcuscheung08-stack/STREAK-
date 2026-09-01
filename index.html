@@ -57,12 +57,6 @@
   </defs>
 </svg>
 
-<!-- the pack's edge: scalloped top and bottom, crimped side seals -->
-<div class="frame" aria-hidden="true">
-  <span class="frame-top"></span><span class="frame-bottom"></span>
-  <span class="frame-left"></span><span class="frame-right"></span>
-</div>
-
 <!-- floating motifs — they drift with the pointer and bob on their own -->
 <div class="floaters" aria-hidden="true">
   <svg class="float f1" data-depth="18"><use href="#cone"/></svg>
@@ -114,6 +108,9 @@
         <button class="btn ghost" id="resetTimer">reset</button>
       </div>
       <p class="hint" id="timerNote">pick a length, then go.</p>
+      <button class="sound-btn" id="soundBtn" aria-pressed="true" aria-label="Chime when the timer ends">
+        <span class="sico">♪</span><span class="slab">chime on</span>
+      </button>
     </section>
 
     <!-- Streaks -->

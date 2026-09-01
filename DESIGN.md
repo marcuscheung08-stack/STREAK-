@@ -75,10 +75,6 @@ the same trick as a printed logo with two spot colours behind it.
 
 The bag adds five things the carton didn't have, all now in the site:
 
-- **A framed edge.** The bag is enclosed by a scalloped red border with pleated
-  heat-seal strips down each side. The page now sits inside that frame: scallops
-  top and bottom, a striped crimp left and right. It wraps the whole document,
-  so it scrolls with the page rather than sitting over it.
 - **A green flash callout.** Its speech bubble becomes Beri-chan's, and it
   talks: how many things are left, "focus mode — go!" while the timer runs,
   "yatta! おつかれ" when it finishes, "all done — yatta!" at 100%.
@@ -112,11 +108,13 @@ squishes into its own shadow when pressed.
 | Task count | the bag's blue quantity badge |
 | Mascot bubble | the bag's green flash, with contextual lines |
 | Lucky star | the bag's yellow flash, earned by ticking today |
-| Page edge | scalloped top/bottom, crimped side seals |
 | Steps | hung off a dotted blush string |
 
-Mobile keeps the layout worked out earlier — two square tins and the task box —
-and only re-skins it, so nothing scrolls and no behaviour changed.
+**Nothing scrolls, on any screen.** Desktop and mobile both lock to the viewport
+height; only the task list scrolls, inside its own box. On short desktop windows
+the kit compacts in two tiers (smaller wordmark, clock and day wrappers, tighter
+padding, then the sub-captions drop away) rather than spilling off the bottom.
+Mobile keeps the two square tins and the task box worked out earlier.
 
 ## 4. Animation — things that move when touched
 
@@ -146,6 +144,23 @@ Nothing loops for decoration alone; each motion reports something.
   spin, drawn on canvas.
 - The bar turns leaf-green, the marker cone tumbles, and a card springs up with
   Beri-chan hopping.
+
+**Sound**
+- The finish chime is a synthesised four-note major arpeggio (C6·E6·G6·C7), each
+  note a sine body with two struck partials and a long decay, plus a ring-out
+  and a low sweetener underneath. No audio file to load.
+- One shared AudioContext, unlocked on the first interaction and resumed before
+  every play — browsers (Safari especially) silence a context created cold,
+  which is the usual reason a timer chime never arrives.
+- **Every 30 minutes of focus** a marker sounds: two quick triangle blips a
+  fourth apart, clipped at 0.13s with no ring — about a quarter-second in total
+  against the bell's second and a half, so the two can never be confused. Two
+  oscillators against the finish chime's eighteen.
+- The marker counts *focused* time, not wall clock: pausing banks the elapsed
+  time and resuming carries on, and it is skipped if the finish bell is within
+  three seconds. The timer note and Beri-chan both call the milestone
+  ("1½ hours of focus — keep going").
+- A butter-yellow ♪ toggle under the timer turns both off; the choice is saved.
 
 **Restraint** — everything above is disabled under
 `prefers-reduced-motion: reduce`, including the confetti.
