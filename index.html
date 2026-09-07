@@ -72,6 +72,15 @@
     <span class="dot"></span>
     <span class="maker jp">ポコベリ</span>
   </div>
+
+  <div class="skins" role="group" aria-label="Skin">
+    <button class="skin" data-skin="candy" aria-pressed="true">
+      <span class="chipdot candy"></span><span class="skin-name">candy</span>
+    </button>
+    <button class="skin" data-skin="mono" aria-pressed="false">
+      <span class="chipdot mono"></span><span class="skin-name">mono</span>
+    </button>
+  </div>
   <div class="lockup">
     <button class="mascot" id="mascot" aria-label="Say hello to Beri-chan">
       <svg viewBox="0 0 100 100"><use href="#beri"/></svg>
@@ -79,7 +88,7 @@
     <h1>STREAK</h1>
     <p class="bubble" id="bubble">ready when you are!</p>
   </div>
-  <p class="scribble">little things, every day · こつこつ</p>
+  <p class="scribble">little things, every day<span class="jp"> · こつこつ</span></p>
 </header>
 
 <main class="board">
@@ -166,6 +175,15 @@
 
 </main>
 
+<!-- shown while a skin swaps over -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-card">
+    <svg class="loader-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#cone"/></svg>
+    <p class="loader-text" id="loaderText">switching skin…</p>
+    <span class="loader-bar"><i></i></span>
+  </div>
+</div>
+
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="cheer" id="cheer" role="status">
   <svg class="cheer-beri" viewBox="0 0 100 100" aria-hidden="true"><use href="#beri"/></svg>
@@ -173,7 +191,7 @@
   <p class="cheer-small">every task ticked off. go do something else.</p>
 </div>
 
-<p class="foot">POCOBERI · study sweets · saved on this device · <span id="year"></span></p>
+<p class="foot">POCOBERI<span class="sweet"> · study sweets</span> · saved on this device · <span id="year"></span></p>
 
 <script src="script.js"></script>
 </body>

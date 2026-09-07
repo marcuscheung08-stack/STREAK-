@@ -12,6 +12,8 @@
    ═══════════════════════════════════════════════════════ */
 
 :root{
+  --display:"Baloo 2","M PLUS Rounded 1c",system-ui,sans-serif;
+
   /* ── colour ── */
   --cream:#fff7ee;        /* the box's paper white   */
   --cream-2:#ffeede;      /* panel ground            */
@@ -25,6 +27,14 @@
   --leaf:#57b15a;         /* the calyx               */
   --grass:#6cc24a;        /* the callout bubble      */
   --sky:#3aa6e0;          /* the count badge         */
+  --seed:#ffe9b8;         /* strawberry pips         */
+  --sh1:var(--blush);     /* wordmark drop shadows   */
+  --sh2:var(--berry);
+  --scallop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='18' viewBox='0 0 32 18'%3E%3Cpath d='M0 0h32v7a8 8 0 0 1-8 7 8 8 0 0 1-8-7 8 8 0 0 1-8 7 8 8 0 0 1-8-7Z' fill='%23e1323c'/%3E%3C/svg%3E");
+  /* the background print, swapped whole by the skin */
+  --field:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54' viewBox='0 0 54 54'%3E%3Cg fill='%23e1323c' fill-opacity='.13'%3E%3Cellipse cx='9' cy='11' rx='2' ry='2.8' transform='rotate(-18 9 11)'/%3E%3Cellipse cx='34' cy='6' rx='2' ry='2.8' transform='rotate(14 34 6)'/%3E%3Cellipse cx='45' cy='27' rx='2' ry='2.8' transform='rotate(-8 45 27)'/%3E%3Cellipse cx='22' cy='31' rx='2' ry='2.8' transform='rotate(22 22 31)'/%3E%3Cellipse cx='5' cy='42' rx='2' ry='2.8' transform='rotate(-25 5 42)'/%3E%3Cellipse cx='31' cy='48' rx='2' ry='2.8' transform='rotate(6 31 48)'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='118' height='118' viewBox='0 0 118 118'%3E%3Cg fill='%23e1323c' fill-opacity='.055'%3E%3Cpath d='M30 34c9 0 17 6 17 15 0 11-10 19-17 24-7-5-17-13-17-24 0-9 8-15 17-15Z'/%3E%3Cpath d='M89 88c9 0 17 6 17 15 0 11-10 19-17 24-7-5-17-13-17-24 0-9 8-15 17-15Z'/%3E%3Cpath d='M89 12c9 0 17 6 17 15 0 11-10 19-17 24-7-5-17-13-17-24 0-9 8-15 17-15Z'/%3E%3C/g%3E%3Cg fill='%2357b15a' fill-opacity='.055'%3E%3Cpath d='M30 36c-3-6-9-9-15-9 2 6 6 9 10 10-6-1-12 0-16 4 6 3 13 2 17-1 4 3 11 4 17 1-4-4-10-5-16-4 4-1 9-4 11-10-6 0-12 3-15 9Z'/%3E%3Cpath d='M89 90c-3-6-9-9-15-9 2 6 6 9 10 10-6-1-12 0-16 4 6 3 13 2 17-1 4 3 11 4 17 1-4-4-10-5-16-4 4-1 9-4 11-10-6 0-12 3-15 9Z'/%3E%3Cpath d='M89 14c-3-6-9-9-15-9 2 6 6 9 10 10-6-1-12 0-16 4 6 3 13 2 17-1 4 3 11 4 17 1-4-4-10-5-16-4 4-1 9-4 11-10-6 0-12 3-15 9Z'/%3E%3C/g%3E%3C/svg%3E");
 
   /* ── construction ── */
   --line:3px solid var(--cocoa);
@@ -38,6 +48,98 @@
   --spring:cubic-bezier(.34,1.56,.64,1);
   --ease:cubic-bezier(.4,0,.2,1);
 }
+
+/* ═══ SKIN: MONO ════════════════════════════════════════
+   The same kit printed in one ink. Every shape, shadow and
+   animation is unchanged — only the palette swaps, so the
+   candy language still reads, just in black and white.   */
+[data-skin="mono"]{
+  --sh1:#d5d5d3;
+  --sh2:#111111;
+  --cream:#ffffff;
+  --cream-2:#f6f6f4;
+  --blush:#e4e4e1;
+  --blush-lt:#f0f0ee;
+  --berry:#111111;
+  --berry-dk:#000000;
+  --cocoa:#111111;
+  --cocoa-mid:#6a6a68;
+  --butter:#dcdcda;
+  --leaf:#2f2f2f;
+  --grass:#2a2a2a;
+  --sky:#2f2f2f;
+  --seed:#ffffff;
+
+  /* plainer geometry — the roundness was half the sweetness */
+  --r-panel:10px;
+  --r-card:8px;
+  --r-pill:8px;
+  --pop:4px 4px 0 var(--cocoa);
+  --pop-sm:3px 3px 0 var(--cocoa);
+
+  --field:none;                    /* no strawberry print   */
+  --scallop:none;                  /* no scalloped lid      */
+  --display:"Inter","Helvetica Neue",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-skin="mono"] body{
+  font-family:var(--display);
+  font-weight:500;
+}
+/* a flat rule where the scallop was */
+[data-skin="mono"] .panel::before{
+  height:7px;background:var(--cocoa);background-image:none;
+}
+/* the wordmark stops shouting */
+[data-skin="mono"] h1{
+  -webkit-text-stroke:0;
+  color:var(--cocoa);
+  letter-spacing:-.03em;
+  text-shadow:none;
+}
+[data-skin="mono"] .brandline{border-radius:6px;letter-spacing:.24em}
+[data-skin="mono"] .brandline .dot{background:var(--cream);width:5px;height:5px}
+[data-skin="mono"] .tab{transform:none;border-radius:5px;background:var(--cream)}
+[data-skin="mono"] .task-panel > .sub{transform:none;border-radius:6px}
+
+/* the cute cast sits this one out */
+[data-skin="mono"] .floaters,
+[data-skin="mono"] .mascot,
+[data-skin="mono"] .bubble,
+[data-skin="mono"] .lucky,
+[data-skin="mono"] .rider,
+[data-skin="mono"] .cheer-beri,
+[data-skin="mono"] .scribble .jp,
+[data-skin="mono"] .maker.jp,
+[data-skin="mono"] .brandline .dot,
+[data-skin="mono"] .foot .sweet{display:none}
+
+/* checkbox: a plain tick instead of a stamped cone */
+[data-skin="mono"] .tick svg{display:none}
+[data-skin="mono"] .tick::after{
+  content:"";
+  width:38%;height:64%;
+  border:solid var(--cream);border-width:0 3px 3px 0;
+  transform:translateY(-9%) rotate(45deg) scale(.2);
+  opacity:0;transition:opacity .16s,transform .3s var(--spring);
+}
+[data-skin="mono"] .done > .row > .tick,
+[data-skin="mono"] .step.done .tick{background:var(--cocoa)}
+[data-skin="mono"] .done > .row > .tick::after,
+[data-skin="mono"] .step.done .tick::after{opacity:1;transform:translateY(-9%) rotate(45deg) scale(1)}
+[data-skin="mono"] .tick.part{background:var(--blush)}
+[data-skin="mono"] .tick.part::after{opacity:.45;border-color:var(--cocoa);transform:translateY(-9%) rotate(45deg) scale(.85)}
+
+/* streak day: a filled square, no strawberry */
+[data-skin="mono"] .day .box svg{display:none}
+[data-skin="mono"] .day.on .box{background:var(--cocoa)}
+[data-skin="mono"] .day.is-today .box{box-shadow:0 0 0 3px var(--cocoa-mid)}
+
+/* flat bars instead of candy stripes */
+[data-skin="mono"] .fill{background:var(--cocoa-mid);border-right-color:var(--cocoa);animation:none}
+[data-skin="mono"] .fill.full{background:var(--cocoa)}
+[data-skin="mono"] .group-bar span{background:var(--cocoa)}
+[data-skin="mono"] .group-head{background:var(--blush)}
+[data-skin="mono"] .steps{border-left-style:solid;border-left-color:var(--blush)}
 
 *{box-sizing:border-box;margin:0;padding:0}
 
@@ -61,8 +163,7 @@ body{
    the packaging's strawberry print, reduced to its seeds  */
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54' viewBox='0 0 54 54'%3E%3Cg fill='%23e1323c' fill-opacity='.13'%3E%3Cellipse cx='9' cy='11' rx='2' ry='2.8' transform='rotate(-18 9 11)'/%3E%3Cellipse cx='34' cy='6' rx='2' ry='2.8' transform='rotate(14 34 6)'/%3E%3Cellipse cx='45' cy='27' rx='2' ry='2.8' transform='rotate(-8 45 27)'/%3E%3Cellipse cx='22' cy='31' rx='2' ry='2.8' transform='rotate(22 22 31)'/%3E%3Cellipse cx='5' cy='42' rx='2' ry='2.8' transform='rotate(-25 5 42)'/%3E%3Cellipse cx='31' cy='48' rx='2' ry='2.8' transform='rotate(6 31 48)'/%3E%3C/g%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='118' height='118' viewBox='0 0 118 118'%3E%3Cg fill='%23e1323c' fill-opacity='.055'%3E%3Cpath d='M30 34c9 0 17 6 17 15 0 11-10 19-17 24-7-5-17-13-17-24 0-9 8-15 17-15Z'/%3E%3Cpath d='M89 88c9 0 17 6 17 15 0 11-10 19-17 24-7-5-17-13-17-24 0-9 8-15 17-15Z'/%3E%3Cpath d='M89 12c9 0 17 6 17 15 0 11-10 19-17 24-7-5-17-13-17-24 0-9 8-15 17-15Z'/%3E%3C/g%3E%3Cg fill='%2357b15a' fill-opacity='.055'%3E%3Cpath d='M30 36c-3-6-9-9-15-9 2 6 6 9 10 10-6-1-12 0-16 4 6 3 13 2 17-1 4 3 11 4 17 1-4-4-10-5-16-4 4-1 9-4 11-10-6 0-12 3-15 9Z'/%3E%3Cpath d='M89 90c-3-6-9-9-15-9 2 6 6 9 10 10-6-1-12 0-16 4 6 3 13 2 17-1 4 3 11 4 17 1-4-4-10-5-16-4 4-1 9-4 11-10-6 0-12 3-15 9Z'/%3E%3Cpath d='M89 14c-3-6-9-9-15-9 2 6 6 9 10 10-6-1-12 0-16 4 6 3 13 2 17-1 4 3 11 4 17 1-4-4-10-5-16-4 4-1 9-4 11-10-6 0-12 3-15 9Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-image:var(--field);
   background-size:54px 54px, 96px 96px;
 }
 body > *{position:relative;z-index:1}
@@ -76,7 +177,7 @@ body > *{position:relative;z-index:1}
 .berry-body{fill:var(--berry)}
 .berry-line{fill:none;stroke:var(--cocoa);stroke-width:5;stroke-linejoin:round}
 .berry-leaf{fill:var(--leaf);stroke:var(--cocoa);stroke-width:3;stroke-linejoin:round}
-.berry-seeds{fill:#ffe9b8}
+.berry-seeds{fill:var(--seed)}
 .beri-leaf{fill:var(--leaf);stroke:var(--cocoa);stroke-width:3}
 .beri-face{fill:var(--cocoa)}
 .beri-smile{fill:none;stroke:var(--cocoa);stroke-width:3;stroke-linecap:round}
@@ -115,19 +216,48 @@ body > *{position:relative;z-index:1}
 .mascot.spin{animation:tumble .8s var(--spring)}
 
 h1{
-  font-family:"Baloo 2","M PLUS Rounded 1c",system-ui,sans-serif;
+  font-family:var(--display);
   font-size:clamp(2.8rem,9vw,5.4rem);
   font-weight:800;letter-spacing:-.02em;line-height:.95;
   color:var(--cream);
   -webkit-text-stroke:4px var(--cocoa);
   paint-order:stroke fill;
-  text-shadow:5px 5px 0 var(--blush), 10px 10px 0 var(--berry);
+  text-shadow:5px 5px 0 var(--sh1), 10px 10px 0 var(--sh2);
 }
 .scribble{
   margin-top:.7em;
   font-size:clamp(.82rem,2.4vw,1rem);font-weight:700;
   color:var(--cocoa-mid);letter-spacing:.02em;
 }
+
+/* the skin switcher — two little sample chips */
+.skins{
+  display:inline-flex;gap:5px;margin:0 0 9px 8px;
+  padding:3px;background:var(--cream-2);
+  border:2px solid var(--cocoa);border-radius:var(--r-pill);
+  box-shadow:2px 2px 0 var(--cocoa);
+  vertical-align:middle;
+}
+.skin{
+  cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:.16em .6em .16em .3em;
+  font-size:.66rem;font-weight:800;letter-spacing:.04em;
+  color:var(--cocoa-mid);background:transparent;
+  border:2px solid transparent;border-radius:var(--r-pill);
+  transition:background .18s,color .18s,transform .14s var(--spring);
+}
+.skin:hover{transform:translateY(-1px);color:var(--cocoa)}
+.skin[aria-pressed="true"]{
+  background:var(--cream);color:var(--cocoa);
+  border-color:var(--cocoa);
+}
+.chipdot{
+  width:14px;height:14px;border-radius:50%;
+  border:2px solid var(--cocoa);display:block;
+}
+.chipdot.candy{background:linear-gradient(135deg,#f8b9c6 50%,#e1323c 50%)}
+.chipdot.mono{background:linear-gradient(135deg,#ffffff 50%,#1c1c1c 50%)}
 
 /* the mascot's callout, like the pack's green flash */
 .bubble{
@@ -194,7 +324,7 @@ h1{
 /* the scalloped band across every lid */
 .panel::before{
   content:"";position:absolute;top:0;left:0;right:0;height:18px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='18' viewBox='0 0 32 18'%3E%3Cpath d='M0 0h32v7a8 8 0 0 1-8 7 8 8 0 0 1-8-7 8 8 0 0 1-8 7 8 8 0 0 1-8-7Z' fill='%23e1323c'/%3E%3C/svg%3E");
+  background-image:var(--scallop);
   background-size:32px 18px;background-repeat:repeat-x;
 }
 
@@ -209,7 +339,7 @@ h1{
 }
 
 h2{
-  font-family:"Baloo 2","M PLUS Rounded 1c",system-ui,sans-serif;
+  font-family:var(--display);
   font-size:clamp(1.35rem,3vw,1.85rem);
   font-weight:800;letter-spacing:-.01em;color:var(--berry);
 }
@@ -259,7 +389,7 @@ h2{
 .timer-panel{text-align:center}
 .clock-row{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,16px)}
 .clock{
-  font-family:"Baloo 2","M PLUS Rounded 1c",system-ui,sans-serif;
+  font-family:var(--display);
   font-size:clamp(2.9rem,9vw,4.8rem);
   font-weight:800;letter-spacing:-.03em;line-height:1;
   margin:.2em 0 .3em;
@@ -341,7 +471,7 @@ h2{
 .streak-stats{display:flex;gap:14px;justify-content:space-around;margin-top:22px;flex-wrap:wrap}
 .stat{display:flex;flex-direction:column;align-items:center}
 .stat .big{
-  font-family:"Baloo 2","M PLUS Rounded 1c",system-ui,sans-serif;
+  font-family:var(--display);
   font-size:2.3rem;font-weight:800;line-height:1;color:var(--berry);
 }
 .stat .lbl{font-size:.76rem;font-weight:700;color:var(--cocoa-mid);margin-top:.25em}
@@ -421,7 +551,7 @@ h2{
 .rider.hidden{opacity:0}
 .rider.cheer{animation:tumble .7s var(--spring)}
 .pct{
-  font-family:"Baloo 2","M PLUS Rounded 1c",system-ui,sans-serif;
+  font-family:var(--display);
   font-size:1.5rem;font-weight:800;min-width:3.6ch;text-align:right;
   color:var(--cocoa);
 }
@@ -598,6 +728,66 @@ h2{
 .f4{bottom:6%;right:3%;animation:drift 10s ease-in-out infinite .3s}
 .f5{top:52%;left:47%;animation:drift 11s ease-in-out infinite .9s;width:44px;height:44px;opacity:.3}
 
+/* ═══ SKIN LOADER ═══════════════════════════════════════
+   A short curtain while the palette swaps, so the change
+   lands as a deliberate re-print rather than a flicker.  */
+.loader{
+  position:fixed;inset:0;z-index:90;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--cream);
+  opacity:0;pointer-events:none;
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path .34s var(--ease), opacity .2s linear .14s;
+}
+.loader.on{
+  opacity:1;pointer-events:auto;
+  clip-path:inset(0 0 0 0);
+  transition:clip-path .34s var(--ease), opacity .12s linear;
+}
+.loader.out{
+  opacity:0;
+  clip-path:inset(100% 0 0 0);
+  transition:clip-path .38s var(--ease), opacity .2s linear .18s;
+}
+.loader-card{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:26px 34px;
+  background:var(--cream-2);
+  border:var(--line);border-radius:var(--r-panel);
+  box-shadow:var(--pop);
+}
+.loader-mark{width:52px;height:52px;animation:tumble 1.1s var(--ease) infinite}
+.loader-text{
+  font-family:var(--display);
+  font-size:1rem;font-weight:800;color:var(--cocoa);letter-spacing:.02em;
+}
+.loader-bar{
+  display:block;width:150px;height:12px;
+  background:var(--cream);
+  border:2px solid var(--cocoa);border-radius:var(--r-pill);
+  overflow:hidden;
+}
+.loader-bar i{
+  display:block;height:100%;width:40%;
+  background:var(--blush);
+  border-right:2px solid var(--cocoa);
+  animation:load-run .85s var(--ease) infinite;
+}
+@keyframes load-run{
+  0%{transform:translateX(-105%)}
+  100%{transform:translateX(255%)}
+}
+/* mono keeps the curtain but not the mascotry */
+[data-skin="mono"] .loader-mark{display:none}
+[data-skin="mono"] .loader-bar i{background:var(--cocoa-mid)}
+
+@media (max-width:840px){
+  .loader-card{padding:20px 24px;gap:10px}
+  .loader-mark{width:42px;height:42px}
+  .loader-text{font-size:.9rem}
+  .loader-bar{width:120px;height:10px}
+}
+
 /* ═══ CELEBRATION ═══════════════════════════════════════ */
 #confetti{position:fixed;inset:0;z-index:60;pointer-events:none;display:none}
 #confetti.on{display:block}
@@ -614,7 +804,7 @@ h2{
 .cheer.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
 .cheer-beri{width:64px;height:64px;margin-bottom:4px;animation:hop .7s var(--spring) infinite alternate}
 .cheer-big{
-  font-family:"Baloo 2","M PLUS Rounded 1c",system-ui,sans-serif;
+  font-family:var(--display);
   font-weight:800;font-size:clamp(2rem,6vw,2.8rem);line-height:1;
   color:var(--berry);
 }
@@ -650,7 +840,7 @@ h2{
 @media (min-width:841px) and (max-height:900px){
   body{padding-top:14px;padding-bottom:10px}
   h1{font-size:clamp(2.2rem,5vw,3.4rem);-webkit-text-stroke:3px var(--cocoa);
-     text-shadow:4px 4px 0 var(--blush), 8px 8px 0 var(--berry)}
+     text-shadow:4px 4px 0 var(--sh1), 8px 8px 0 var(--sh2)}
   .mascot{width:clamp(38px,5vw,54px)}
   .scribble{margin-top:.4em;font-size:.85rem}
   .top{margin-bottom:14px}
@@ -669,6 +859,7 @@ h2{
 }
 @media (min-width:841px) and (max-height:780px){
   .scribble,.hint,.streak-panel .sub{display:none}
+  .skin-name{display:none}
   .sound-btn{margin-top:6px;padding:.2em .6em;font-size:.66rem}
   h1{font-size:2.2rem}
   .clock{font-size:2.2rem}
@@ -713,6 +904,10 @@ h2{
     padding:calc(env(safe-area-inset-top) + 7px) 14px 4px;
   }
   .brandline{padding:2px 10px;margin-bottom:4px;gap:6px;box-shadow:2px 2px 0 var(--cocoa)}
+  .skins{margin:0 0 4px 5px;padding:2px;gap:3px;box-shadow:1px 1px 0 var(--cocoa)}
+  .skin{padding:.1em .18em}
+  .skin-name{display:none}
+  .chipdot{width:12px;height:12px}
   .maker{font-size:.55rem;letter-spacing:.16em}
   .brandline .dot{width:5px;height:5px}
   .scribble{display:none}
@@ -721,7 +916,7 @@ h2{
   h1{
     font-size:1.7rem;line-height:1.05;letter-spacing:0;
     -webkit-text-stroke:2.5px var(--cocoa);
-    text-shadow:2px 2px 0 var(--blush), 4px 4px 0 var(--berry);
+    text-shadow:2px 2px 0 var(--sh1), 4px 4px 0 var(--sh2);
   }
   .lockup{gap:10px}
 
@@ -743,35 +938,35 @@ h2{
 
   .panel{
     width:100%;min-width:0;
-    padding:24px 11px 9px;
+    padding:24px 11px 8px;
     border-radius:18px;box-shadow:var(--pop-sm);
   }
   .panel::before{height:12px;background-size:22px 12px}
   .tab{display:none}
   .panel h2{
-    font-size:1.02rem;text-align:center;line-height:1;
-    font-family:"Baloo 2","M PLUS Rounded 1c",system-ui,sans-serif;
+    font-size:.92rem;text-align:center;line-height:1;
+    font-family:var(--display);
   }
   /* caption pinned under the scallop, content centred below */
-  .timer-panel,.streak-panel{position:relative;padding-top:32px}
-  .timer-panel > h2,.streak-panel > h2{position:absolute;top:15px;left:6px;right:6px}
+  .timer-panel,.streak-panel{position:relative;padding-top:28px}
+  .timer-panel > h2,.streak-panel > h2{position:absolute;top:13px;left:6px;right:6px}
 
   /* ── timer tin ── */
   .timer-panel{
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:4px;text-align:center;
+    gap:2px;text-align:center;
   }
   .timer-panel .hint{display:none}
-  .sound-btn{margin-top:5px;padding:.16em .5em;font-size:.6rem;gap:3px;border-width:2px;box-shadow:1px 1px 0 var(--cocoa)}
+  .sound-btn{margin-top:0;padding:.06em .38em;font-size:.54rem;gap:2px;border-width:2px;box-shadow:1px 1px 0 var(--cocoa)}
   .sound-btn .slab{display:none}
   .clock-row{display:flex;flex-wrap:wrap;gap:5px;width:100%;justify-content:center;padding:0 1px}
   .clock{
     order:1;flex:0 0 100%;min-width:0;overflow:hidden;
-    font-size:clamp(1.6rem,9.4vw,2.35rem);margin:0;letter-spacing:-.03em;
+    font-size:clamp(1.5rem,8.6vw,2.1rem);margin:0;letter-spacing:-.03em;
   }
   .nudge{
     order:2;flex:0 0 auto;
-    width:44px;height:26px;font-size:1.05rem;
+    width:44px;height:24px;font-size:1rem;
     border-radius:9px;box-shadow:2px 2px 0 var(--cocoa);
   }
   .preset-row{
@@ -881,7 +1076,9 @@ h2{
   .day .box{max-height:29px}
   .stat .big{font-size:.92rem}
   .stat .lbl{font-size:.7rem}
-  .panel h2{font-size:.95rem}
+  .panel h2{font-size:.86rem}
   .timer-panel,.streak-panel{padding-top:29px}
-  .timer-panel > h2,.streak-panel > h2{top:14px}
+  .sound-btn{padding:.02em .34em;font-size:.5rem;margin-top:0}
+  .nudge{height:22px}
+  .timer-panel > h2,.streak-panel > h2{top:12px}
 }
