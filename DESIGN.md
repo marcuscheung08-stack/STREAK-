@@ -116,6 +116,45 @@ the kit compacts in two tiers (smaller wordmark, clock and day wrappers, tighter
 padding, then the sub-captions drop away) rather than spilling off the bottom.
 Mobile keeps the two square tins and the task box worked out earlier.
 
+## 3b. Skins
+
+The kit ships in two inks. A skin swaps **only** CSS custom properties on
+`<html>` — every shape, outline, shadow, motif and animation carries over
+untouched, which is the test of whether a design language is really a system.
+
+| | **candy** (default) | **mono** |
+|---|---|---|
+| Paper | `#fff7ee` cream | `#ffffff` white |
+| Ink | `#4a2b22` cocoa | `#111111` black |
+| Fill | `#f8b9c6` blush | `#e4e4e1` grey |
+| Accent | berry red / butter / leaf | greys, one value apart |
+| Print | red seeds + berries | none |
+| Lid | scalloped berry band | a flat 7px rule |
+| Radius | 22 / 16 / pill | 10 / 8 / 8 |
+| Display type | Baloo 2 | Inter |
+
+Mono is **not** the candy skin desaturated — greyscale sweets still read as
+sweets. It removes the charm rather than draining it: no strawberry print, no
+scalloped lids, no floating cones, no mascot or speech bubble, no lucky star,
+no cone riding the progress bar, no ♪ off a tick, and no Japanese sub-marks.
+Checkboxes take a plain tick, streak days fill as solid squares, the progress
+bar is one flat block, corners tighten and the display face swaps to Inter.
+What survives is the structure: thick outlines, hard offset shadows, the same
+grid and the same motion.
+
+Four things had colour or shape baked into data-URIs and were lifted into
+variables to allow this: the background field (`--field`), the scalloped band
+(`--scallop`), the wordmark's drop shadows (`--sh1`/`--sh2`), and the display
+font (`--display`). The confetti reads the live palette at fire time — and in
+mono throws plain chips instead of cones and berries — and the browser
+theme-colour follows the skin.
+
+The switcher sits beside the maker's mark as two sample chips. Switching runs a
+**curtain**: a panel wipes down from the top, the palette swaps behind it while
+a loading bar runs, then it wipes away — about 1.3s, so the change lands as a
+deliberate re-print rather than a flicker. Under `prefers-reduced-motion` the
+swap is instant with no curtain. The choice is saved with everything else.
+
 ## 4. Animation — things that move when touched
 
 Nothing loops for decoration alone; each motion reports something.
